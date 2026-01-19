@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi BAB II - Tinjauan Pustaka</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --secondary: #059669;
+      --light: #f8fafc;
+      --dark: #1f2937;
+      --gray: #6b7280;
+      --gray-light: #e5e7eb;
+      --accent-qual: #7c3aed;
+      --accent-quant: #dc2626;
+      --accent-rd: #d97706;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      --shadow-hover: 0 15px 35px rgba(0, 0, 0, 0.1);
+      --radius: 12px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+      color: var(--dark);
+      line-height: 1.7;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 30px 20px;
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--secondary), var(--primary-light), var(--accent-rd));
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      color: var(--gray);
+      font-size: 1.1rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--secondary);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    /* Section Styles */
+    .section {
+      background: white;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 4px solid var(--primary);
+    }
+
+    .section:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 i {
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      color: var(--dark);
+      font-size: 1.3rem;
+      margin: 25px 0 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--gray-light);
+    }
+
+    h4 {
+      color: var(--primary);
+      font-size: 1.1rem;
+      margin: 20px 0 10px;
+    }
+
+    /* Structure Cards */
+    .structure-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 25px 0;
+    }
+
+    .structure-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      border-left: 4px solid var(--primary);
+      transition: all 0.3s ease;
+    }
+
+    .structure-card:hover {
+      transform: translateY(-8px);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+
+    .structure-card .number {
+      display: inline-block;
+      width: 35px;
+      height: 35px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      line-height: 35px;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .structure-card h4 {
+      margin: 0 0 10px 0;
+      color: var(--primary);
+    }
+
+    /* Research Type Tabs */
+    .research-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      background: var(--light);
+      border: none;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: var(--gray-light);
+    }
+
+    /* Example Container */
+    .example-container {
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 25px;
+      margin: 20px 0;
+      border-left: 5px solid var(--primary);
+    }
+
+    .example-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .example-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .example-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .example-content {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 15px;
+    }
+
+    .subbab-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+
+    .subbab-list li {
+      padding: 10px 15px;
+      margin-bottom: 8px;
+      background: var(--light);
+      border-radius: 6px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    .subbab-list li:before {
+      content: "✓";
+      color: var(--secondary);
+      font-weight: bold;
+      margin-right: 10px;
+    }
+
+    /* Table Styles */
+    .responsive-table {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+      font-weight: 600;
+      padding: 15px;
+      text-align: left;
+    }
+
+    td {
+      padding: 15px;
+      border-bottom: 1px solid var(--gray-light);
+    }
+
+    tr:hover {
+      background: #f8fafc;
+    }
+
+    /* Tool Cards */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .tool-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      border-top: 3px solid;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .tool-card.search {
+      border-top-color: #3b82f6;
+    }
+
+    .tool-card.ai {
+      border-top-color: #8b5cf6;
+    }
+
+    .tool-card.citation {
+      border-top-color: #10b981;
+    }
+
+    .tool-card.design {
+      border-top-color: #f59e0b;
+    }
+
+    .tool-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .tool-icon {
+      width: 45px;
+      height: 45px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .tool-card.search .tool-icon {
+      background: #3b82f6;
+    }
+
+    .tool-card.ai .tool-icon {
+      background: #8b5cf6;
+    }
+
+    .tool-card.citation .tool-icon {
+      background: #10b981;
+    }
+
+    .tool-card.design .tool-icon {
+      background: #f59e0b;
+    }
+
+    .tool-name {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: var(--dark);
+    }
+
+    .tool-description {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-top: 5px;
+    }
+
+    .tool-link {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--primary);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .tool-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Paragraph Example */
+    .paragraph-example {
+      background: #fefce8;
+      border-radius: 10px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 4px solid #f59e0b;
+    }
+
+    .paragraph-number {
+      display: inline-block;
+      background: #f59e0b;
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      font-weight: 600;
+      margin-right: 10px;
+    }
+
+    .paragraph-function {
+      font-weight: 600;
+      color: #92400e;
+      margin-bottom: 10px;
+    }
+
+    .paragraph-text {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* Tips Box */
+    .tips-box {
+      background: #ecfdf5;
+      border-radius: 10px;
+      padding: 25px;
+      margin-top: 30px;
+      border-left: 5px solid var(--secondary);
+    }
+
+    .tips-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+      color: var(--secondary);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    .tip-item {
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tip-icon {
+      color: var(--secondary);
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--gray-light);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .structure-cards, .tool-grid, .tips-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .section {
+        padding: 20px;
+      }
+      
+      .research-tabs {
+        flex-direction: column;
+      }
+      
+      .tab-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1><i class="fas fa-book-open"></i> BAB II: Tinjauan Pustaka</h1>
+      <p class="subtitle">Panduan lengkap menyusun fondasi teori dan kerangka konseptual untuk penelitian akademik</p>
+      <div class="badge">
+        <i class="fas fa-graduation-cap"></i> Fondasi Teori Penelitian
+      </div>
+    </header>
+
+    <!-- Section 1: Struktur Umum -->
+    <section class="section" style="animation: fadeIn 0.5s ease;">
+      <h2><i class="fas fa-sitemap"></i> Struktur Umum BAB II</h2>
+      <p>Bab II Tinjauan Pustaka merupakan fondasi teori penelitian yang terdiri dari empat komponen utama. Setiap bagian memiliki fungsi khusus dalam membangun kerangka konseptual penelitian Anda.</p>
+      
+      <div class="structure-cards">
+        <div class="structure-card">
+          <div class="number">1</div>
+          <h4>Kajian Teori</h4>
+          <p>Menjelaskan teori-teori utama yang relevan dengan variabel atau fenomena penelitian, dari definisi hingga aplikasi.</p>
+        </div>
+        <div class="structure-card">
+          <div class="number">2</div>
+          <h4>Hasil Penelitian Terdahulu</h4>
+          <p>Menyajikan penelitian sebelumnya yang relevan, menunjukkan kesenjangan (research gap) yang akan diisi.</p>
+        </div>
+        <div class="structure-card">
+          <div class="number">3</div>
+          <h4>Kerangka Berpikir</h4>
+          <p>Menyusun hubungan antar variabel atau konsep untuk membangun logika penelitian secara sistematis.</p>
+        </div>
+        <div class="structure-card">
+          <div class="number">4</div>
+          <h4>Hipotesis</h4>
+          <p>Pernyataan sementara yang akan diuji kebenarannya (khusus penelitian kuantitatif).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Contoh Subbab Berdasarkan Judul -->
+    <section class="section" style="animation: fadeIn 0.6s ease;">
+      <h2><i class="fas fa-list-ol"></i> Cara Menentukan Subbab Berdasarkan Judul</h2>
+      <p>Subbab dalam Tinjauan Pustaka diturunkan langsung dari variabel dan konsep dalam judul penelitian. Berikut langkah-langkahnya:</p>
+      
+      <div class="example-container">
+        <div class="example-header">
+          <div class="example-icon">
+            <i class="fas fa-lightbulb"></i>
+          </div>
+          <div class="example-title">Langkah Menentukan Subbab</div>
+        </div>
+        
+        <div class="example-content">
+          <ol style="padding-left: 20px;">
+            <li style="margin-bottom: 10px;"><strong>Identifikasi kata kunci</strong> dari judul penelitian</li>
+            <li style="margin-bottom: 10px;"><strong>Ubah setiap variabel</strong> menjadi subbab teori</li>
+            <li style="margin-bottom: 10px;"><strong>Tambahkan subbab pendukung</strong> seperti teori umum dan hasil penelitian terdahulu</li>
+            <li><strong>Susun secara logis</strong> dari konsep umum ke khusus</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>Contoh Berdasarkan Jenis Penelitian</h3>
+      
+      <div class="research-tabs">
+        <button class="tab-btn active" data-tab="quantitative">
+          <i class="fas fa-chart-bar"></i> Kuantitatif
+        </button>
+        <button class="tab-btn" data-tab="qualitative">
+          <i class="fas fa-comments"></i> Kualitatif
+        </button>
+        <button class="tab-btn" data-tab="rd">
+          <i class="fas fa-tools"></i> R&D
+        </button>
+      </div>
+
+      <!-- Quantitative Example -->
+      <div id="quantitative-example" class="example-content">
+        <h4>Judul: "Pengaruh Gaya Belajar terhadap Motivasi Belajar Siswa SMA Negeri X"</h4>
+        <ul class="subbab-list">
+          <li>Pengertian Gaya Belajar</li>
+          <li>Jenis-jenis Gaya Belajar (Visual, Auditorial, Kinestetik)</li>
+          <li>Teori Motivasi Belajar</li>
+          <li>Faktor yang Mempengaruhi Motivasi Belajar</li>
+          <li>Hubungan Teoritis Gaya Belajar dengan Motivasi</li>
+          <li>Penelitian Terdahulu tentang Gaya dan Motivasi Belajar</li>
+          <li>Kerangka Berpikir Penelitian</li>
+          <li>Hipotesis Penelitian</li>
+        </ul>
+      </div>
+
+      <!-- Qualitative Example (hidden by default) -->
+      <div id="qualitative-example" class="example-content" style="display: none;">
+        <h4>Judul: "Makna Simbolik Tradisi Tedhak Siten pada Masyarakat Jawa"</h4>
+        <ul class="subbab-list">
+          <li>Pengertian Tradisi dan Makna Simbolik</li>
+          <li>Konsep Ritual dalam Kajian Antropologi</li>
+          <li>Tradisi Tedhak Siten dalam Budaya Jawa</li>
+          <li>Nilai-nilai Sosial dalam Upacara Tedhak Siten</li>
+          <li>Nilai Spiritual dan Filosofis Tedhak Siten</li>
+          <li>Penelitian Terdahulu tentang Tradisi Jawa</li>
+          <li>Kerangka Pemikiran Penelitian</li>
+        </ul>
+      </div>
+
+      <!-- R&D Example (hidden by default) -->
+      <div id="rd-example" class="example-content" style="display: none;">
+        <h4>Judul: "Pengembangan Media Pembelajaran Interaktif Berbasis Android untuk Biologi"</h4>
+        <ul class="subbab-list">
+          <li>Konsep Media Pembelajaran</li>
+          <li>Pembelajaran Interaktif dalam Pendidikan</li>
+          <li>Teknologi Android dalam Pembelajaran</li>
+          <li>Teori Pemahaman Belajar</li>
+          <li>Penelitian Terdahulu tentang Media Pembelajaran</li>
+          <li>Model Pengembangan R&D (Borg & Gall / ADDIE)</li>
+          <li>Kerangka Pengembangan Produk</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Section 3: Poin Penting Paragraf -->
+    <section class="section" style="animation: fadeIn 0.7s ease;">
+      <h2><i class="fas fa-paragraph"></i> Struktur Paragraf yang Ideal</h2>
+      <p>Setiap paragraf dalam Tinjauan Pustaka harus memiliki struktur yang jelas dan padat. Berikut contoh struktur 5 kalimat per paragraf:</p>
+      
+      <div class="paragraph-example">
+        <div class="paragraph-function">
+          <span class="paragraph-number">1</span> Definisi / Konsep Dasar Teori
+        </div>
+        <div class="paragraph-text">
+          "Menurut Slameto (2021), motivasi belajar adalah dorongan dalam diri siswa yang menimbulkan semangat belajar agar mencapai tujuan tertentu. Motivasi ini dapat berasal dari dalam diri (intrinsik) maupun dari luar (ekstrinsik)."
+        </div>
+      </div>
+      
+      <div class="paragraph-example">
+        <div class="paragraph-function">
+          <span class="paragraph-number">2</span> Perbandingan Antar Ahli
+        </div>
+        <div class="paragraph-text">
+          "Sementara itu, Uno (2020) menekankan bahwa motivasi belajar juga dipengaruhi oleh faktor eksternal seperti lingkungan belajar dan sistem penghargaan. Pendapat ini diperkuat oleh penelitian Djaali (2019) yang menemukan korelasi positif antara lingkungan belajar yang kondusif dengan tingkat motivasi siswa."
+        </div>
+      </div>
+      
+      <div class="paragraph-example">
+        <div class="paragraph-function">
+          <span class="paragraph-number">3</span> Penerapan Teori pada Konteks Penelitian
+        </div>
+        <div class="paragraph-text">
+          "Dalam konteks pembelajaran daring pasca-pandemi, motivasi belajar siswa sering mengalami penurunan signifikan akibat kurangnya interaksi langsung dengan guru dan teman sebaya. Situasi ini diperparah dengan minimnya umpan balik langsung yang dapat memotivasi siswa."
+        </div>
+      </div>
+      
+      <div class="paragraph-example">
+        <div class="paragraph-function">
+          <span class="paragraph-number">4</span> Hubungan Antar Variabel / Konsep
+        </div>
+        <div class="paragraph-text">
+          "Berdasarkan teori kecocokan gaya belajar (learning style match), ketika metode pembelajaran sesuai dengan preferensi gaya belajar siswa, maka motivasi belajar akan meningkat secara signifikan. Hal ini didukung oleh penelitian Chen et al. (2022) yang menunjukkan peningkatan 35% motivasi belajar pada siswa yang menerima pembelajaran sesuai gaya belajarnya."
+        </div>
+      </div>
+      
+      <div class="paragraph-example">
+        <div class="paragraph-function">
+          <span class="paragraph-number">5</span> Penutup Teori / Transisi
+        </div>
+        <div class="paragraph-text">
+          "Oleh karena itu, pemahaman mendalam tentang gaya belajar menjadi krusial dalam merancang strategi pembelajaran yang efektif dan dapat memotivasi siswa. Pemahaman ini akan menjadi dasar untuk menganalisis hubungan antara gaya belajar dan motivasi dalam penelitian ini."
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Perbedaan Pendekatan -->
+    <section class="section" style="animation: fadeIn 0.8s ease;">
+      <h2><i class="fas fa-project-diagram"></i> Perbedaan Pendekatan Berdasarkan Jenis Penelitian</h2>
+      <p>Cara menyusun Tinjauan Pustaka berbeda berdasarkan paradigma penelitian. Pahami perbedaannya agar sesuai dengan metodologi yang digunakan.</p>
+      
+      <div class="responsive-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Jenis Penelitian</th>
+              <th>Ciri Khas BAB II</th>
+              <th>Fokus Utama</th>
+              <th>Contoh Pendekatan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Kualitatif</strong></td>
+              <td>Teori sebagai lensa untuk memahami fenomena</td>
+              <td>Menafsirkan makna, bukan menguji teori</td>
+              <td>Teori fenomenologi, grounded theory, etnografi</td>
+            </tr>
+            <tr>
+              <td><strong>Kuantitatif</strong></td>
+              <td>Teori sebagai dasar rumusan hipotesis</td>
+              <td>Menguji hubungan antar variabel secara statistik</td>
+              <td>Teori deterministik, model hubungan variabel</td>
+            </tr>
+            <tr>
+              <td><strong>R&D</strong></td>
+              <td>Teori sebagai dasar desain produk</td>
+              <td>Menentukan dasar konseptual pengembangan</td>
+              <td>Teori pembelajaran, model pengembangan, prinsip desain</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 5: Tools & Website Pendukung -->
+    <section class="section" style="animation: fadeIn 0.9s ease;">
+      <h2><i class="fas fa-tools"></i> Tools & Website Pendukung</h2>
+      <p>Manfaatkan teknologi untuk mempercepat proses penyusunan Tinjauan Pustaka. Berikut tools yang direkomendasikan:</p>
+      
+      <div class="tool-grid">
+        <div class="tool-card search">
+          <div class="tool-header">
+            <div class="tool-icon">
+              <i class="fas fa-search"></i>
+            </div>
+            <div>
+              <div class="tool-name">Google Scholar</div>
+              <div class="tool-description">Mencari literatur akademik terpercaya</div>
+            </div>
+          </div>
+          <p>Database jurnal, buku, dan paper akademik terlengkap. Gunakan fitur "Cited by" untuk melacak perkembangan teori.</p>
+          <a href="https://scholar.google.com" target="_blank" class="tool-link">
+            <i class="fas fa-external-link-alt"></i> Akses Google Scholar
+          </a>
+        </div>
+        
+        <div class="tool-card ai">
+          <div class="tool-header">
+            <div class="tool-icon">
+              <i class="fas fa-robot"></i>
+            </div>
+            <div>
+              <div class="tool-name">Elicit & Semantic Scholar</div>
+              <div class="tool-description">AI untuk merangkum dan menghubungkan teori</div>
+            </div>
+          </div>
+          <p>AI research assistant yang dapat merangkum paper, menemukan hubungan antar konsep, dan mengidentifikasi research gap.</p>
+          <a href="https://elicit.com" target="_blank" class="tool-link">
+            <i class="fas fa-external-link-alt"></i> Coba Elicit
+          </a>
+        </div>
+        
+        <div class="tool-card citation">
+          <div class="tool-header">
+            <div class="tool-icon">
+              <i class="fas fa-quote-right"></i>
+            </div>
+            <div>
+              <div class="tool-name">Zotero & Mendeley</div>
+              <div class="tool-description">Manajemen referensi dan sitasi otomatis</div>
+            </div>
+          </div>
+          <p>Kelola daftar pustaka, generate citation, dan organisasi literatur penelitian dengan efisien.</p>
+          <a href="https://www.zotero.org" target="_blank" class="tool-link">
+            <i class="fas fa-external-link-alt"></i> Download Zotero
+          </a>
+        </div>
+        
+        <div class="tool-card design">
+          <div class="tool-header">
+            <div class="tool-icon">
+              <i class="fas fa-palette"></i>
+            </div>
+            <div>
+              <div class="tool-name">Lucidchart & Canva</div>
+              <div class="tool-description">Desain kerangka berpikir visual</div>
+            </div>
+          </div>
+          <p>Buat diagram kerangka berpikir, conceptual framework, dan model penelitian yang menarik secara visual.</p>
+          <a href="https://www.lucidchart.com" target="_blank" class="tool-link">
+            <i class="fas fa-external-link-alt"></i> Buat Diagram
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Tips & Kesimpulan -->
+    <section class="section" style="animation: fadeIn 1s ease;">
+      <h2><i class="fas fa-graduation-cap"></i> Tips Penyusunan & Kesimpulan</h2>
+      
+      <div class="tips-box">
+        <div class="tips-header">
+          <i class="fas fa-lightbulb"></i>
+          <h3>Kunci Sukses Tinjauan Pustaka</h3>
+        </div>
+        <p>Tinjauan Pustaka yang baik tidak hanya mengumpulkan teori, tetapi menunjukkan pemahaman mendalam tentang konteks ilmiah penelitian Anda.</p>
+        
+        <div class="tips-grid">
+          <div class="tip-item">
+            <div class="tip-icon">
+              <i class="fas fa-filter"></i>
+            </div>
+            <div>
+              <strong>Selektif dalam memilih referensi</strong>
+              <p>Prioritaskan sumber primer (jurnal) dibanding sekunder (buku teks)</p>
+            </div>
+          </div>
+          
+          <div class="tip-item">
+            <div class="tip-icon">
+              <i class="fas fa-sync-alt"></i>
+            </div>
+            <div>
+              <strong>Sintesis, bukan daftar</strong>
+              <p>Hubungkan teori satu dengan lainnya, jangan hanya menuliskan definisi</p>
+            </div>
+          </div>
+          
+          <div class="tip-item">
+            <div class="tip-icon">
+              <i class="fas fa-gap"></i>
+            </div>
+            <div>
+              <strong>Tunjukkan research gap</strong>
+              <p>Jelaskan dengan jelas mengapa penelitian Anda perlu dilakukan</p>
+            </div>
+          </div>
+          
+          <div class="tip-item">
+            <div class="tip-icon">
+              <i class="fas fa-stream"></i>
+            </div>
+            <div>
+              <strong>Alur logis dari umum ke khusus</strong>
+              <p>Mulai dari teori umum, menuju teori khusus yang relevan dengan penelitian</p>
+            </div>
+          </div>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: white; border-radius: 8px;">
+          <h4 style="color: var(--secondary); margin-top: 0;">Kesimpulan</h4>
+          <p><strong>BAB II = Fondasi Teori + Peta Penelitian</strong>. Setiap paragraf harus menjawab pertanyaan: <em>"Mengapa teori ini penting untuk penelitian saya?"</em>. Gunakan tools modern untuk efisiensi, tetapi pastikan pemahaman konseptual tetap mendalam. Tinjauan pustaka yang kuat akan mengarahkan analisis dan memperkuat validitas penelitian Anda.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2023 Materi Penyusunan BAB II Tinjauan Pustaka | Portal Edukasi Metodologi Penelitian</p>
+      <p style="margin-top: 10px; font-size: 0.8rem;">
+        <i class="fas fa-info-circle"></i> Semua contoh dalam materi ini bersifat ilustratif untuk tujuan edukasi
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      // Tab functionality for research type examples
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const examples = {
+        'quantitative': document.getElementById('quantitative-example'),
+        'qualitative': document.getElementById('qualitative-example'),
+        'rd': document.getElementById('rd-example')
+      };
+      
+      // Initialize first tab as active
+      showExample('quantitative');
+      
+      // Add click events to tab buttons
+      tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+          // Remove active class from all buttons
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          
+          // Add active class to clicked button
+          this.classList.add('active');
+          
+          // Get tab type from data attribute
+          const tabType = this.getAttribute('data-tab');
+          
+          // Show corresponding example
+          showExample(tabType);
+        });
+      });
+      
+      // Function to show selected example
+      function showExample(type) {
+        // Hide all examples
+        Object.values(examples).forEach(example => {
+          example.style.display = 'none';
+        });
+        
+        // Show selected example with animation
+        if (examples[type]) {
+          examples[type].style.display = 'block';
+          examples[type].style.animation = 'fadeIn 0.5s ease';
+        }
+      }
+      
+      // Add hover animations to structure cards
+      const structureCards = document.querySelectorAll('.structure-card');
+      structureCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+          this.style.transform = 'translateY(-8px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+          this.style.transform = 'translateY(0)';
+        });
+      });
+      
+      // Add animation to tool cards
+      const toolCards = document.querySelectorAll('.tool-card');
+      toolCards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.style.animation = 'fadeIn 0.6s ease forwards';
+        card.style.opacity = '0';
+      });
+    });
+  </script>
+</body>
+</html>
